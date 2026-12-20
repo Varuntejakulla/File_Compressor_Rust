@@ -1,42 +1,32 @@
-
 use std::io;
 use std::io::Write;
 use std::process;
 
-
-//mod 
-mod decompressor;
+//mod
 mod compressor;
+mod decompressor;
 
-
-//import 
-use decompressor::decompress_file;
+//import
 use compressor::compress_file;
+use decompressor::decompress_file;
 
-
-fn main(){
-        
+fn main() {
     fn prompt(label: &str) -> String {
-    print!("{}", label);
-    io::stdout().flush().unwrap(); // make sure the prompt shows before waiting
-    let mut line = String::new();
-    io::stdin()
-        .read_line(&mut line)
-        .expect("failed to read input");
-    let mut s=  line.trim().to_string();
+        print!("{}", label);
+        io::stdout().flush().unwrap(); // make sure the prompt shows before waiting
+        let mut line = String::new();
+        io::stdin()
+            .read_line(&mut line)
+            .expect("failed to read input");
+        let mut s = line.trim().to_string();
 
         if s.len() >= 2 && s.starts_with('"') && s.ends_with('"') {
-                    s = s[1..s.len() - 1].to_string();
-
+            s = s[1..s.len() - 1].to_string();
         }
         s
-    
-    
+    }
 
-
-                          }
-    
- println!("=== Rust Compressor ===");
+    println!("=== Rust Compressor ===");
     println!("1) Compress");
     println!("2) Decompress");
 
@@ -68,19 +58,10 @@ fn main(){
     };
 
     match result {
-        Ok(value) => println!("Done.{}",value),
+        Ok(value) => println!("Done.{}", value),
         Err(e) => {
             eprintln!("Error: {}", e);
             process::exit(1);
         }
     }
-
-    
-
-
-
-
-        
-    }
-
-
+}
